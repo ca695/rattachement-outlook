@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,"Segoe UI",Arial,sans-serif;font-size:13px;color:#1f2430;background:#fff}
+header{display:flex;gap:10px;align-items:center;padding:12px 14px;background:#1b2a4e;color:#fff}
+.logo{width:32px;height:32px;border-radius:6px;background:#fff;color:#1b2a4e;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+.t{font-weight:700;font-size:14px}.s{font-size:11px;opacity:.8}
+main{padding:12px 14px 20px}
+section{margin-bottom:14px}
+.lbl{display:block;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#53607a;margin-bottom:6px}
+input[type=search]{width:100%;padding:7px 9px;border:1px solid #cdd4e1;border-radius:6px;font:inherit}
+input[type=search]:focus{outline:2px solid #9fb3dd;border-color:#1b2a4e}
+.list{max-height:190px;overflow:auto;border:1px solid #e3e7ef;border-radius:6px;margin-top:6px}
+.list:empty{display:none}
+.it{padding:6px 9px;cursor:pointer;border-bottom:1px solid #f0f2f6}
+.it:last-child{border-bottom:0}
+.it:hover,.it.on{background:#eef2f9}
+.it .why{display:block;font-size:11px;color:#6b7590}
+.it.sug{border-left:3px solid #e0a526}
+.sel{padding:8px 10px;border-radius:6px;background:#eef2f9;border:1px solid #c9d4ea;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sel b{color:#1b2a4e}.sel a{font-size:11px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
+.small{font-size:11px}.muted{color:#6b7590}
+a{color:#1b2a4e}
+.items .el{display:grid;grid-template-columns:18px 1fr;gap:6px;padding:7px 0;border-bottom:1px solid #f0f2f6}
+.items .el:last-child{border-bottom:0}
+.el .nm{word-break:break-word}.el .sz{font-size:11px;color:#6b7590}
+.el select{margin-top:4px;width:100%;font:inherit;font-size:12px;padding:3px 4px;border:1px solid #cdd4e1;border-radius:5px}
+.el .st{font-size:11px;margin-top:3px}.ok{color:#1f7a45}.ko{color:#c0392b}
+.chk{display:flex;gap:6px;align-items:flex-start;margin:4px 0}
+.btn{width:100%;padding:10px;border:0;border-radius:7px;background:#1b2a4e;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn:disabled{background:#9aa5bd;cursor:default}
+.msg{padding:8px 10px;border-radius:6px;background:#fff4e0;border:1px solid #f0c987;margin-bottom:12px;font-size:12px}
+.msg.err{background:#fdecea;border-color:#f3b4ad;color:#8a1f14}
+.done{margin-top:12px;padding:10px;border-radius:6px;background:#e9f6ee;border:1px solid #b5dfc4;font-size:12px}

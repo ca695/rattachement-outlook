@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Connexion — Rattacher au dossier</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
+<script src="config.js"></script>
+<style>body{font-family:"Segoe UI",Arial,sans-serif;font-size:14px;color:#1f2430;padding:24px}</style>
+</head>
+<body>
+<p id="t">Connexion à votre compte Microsoft…</p>
+<script>
+/* Fenêtre de connexion de secours, ouverte par le volet si la connexion intégrée d'Outlook n'est pas disponible */
+(function () {
+  var CFG = window.RATTACHEMENT_CONFIG || {}, SCOPES = ["User.Read", "Files.ReadWrite"];
+  var here = location.origin + location.pathname;
+  var pca = new msal.PublicClientApplication({ auth: { clientId: CFG.clientId, authority: "https://login.microsoftonline.com/" + (CFG.tenantId || "organizations"), redirectUri: here }, cache: { cacheLocation: "localStorage" } });
+  function send(o) { try { Office.context.ui.messageParent(JSON.stringify(o)); } catch (e) { document.getElementById("t").textContent = o.error || "Connecté. Vous pouvez fermer cette fenêtre."; } }
+  Office.onReady(function () {
+    pca.initialize().then(function () { return pca.handleRedirectPromise(); }).then(function (r) {
+      if (r && r.accessToken) { send({ token: r.accessToken, exp: r.expiresOn }); return; }
+      var acc = pca.getAllAccounts()[0];
+      if (!acc) { pca.loginRedirect({ scopes: SCOPES }); return; }
+      return pca.acquireTokenSilent({ scopes: SCOPES, account: acc }).then(function (t) { send({ token: t.accessToken, exp: t.expiresOn }); }, function () { pca.acquireTokenRedirect({ scopes: SCOPES, account: acc }); });
+    }).catch(function (e) { send({ error: (e && e.message) || String(e) }); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattacher au dossier</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
+<script src="config.js"></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+<header>
+  <div class="logo">A</div>
+  <div><div class="t">Rattacher au dossier</div><div class="s">Cabinet Charly AVISSEAU</div></div>
+</header>
+<main>
+  <div id="msg" class="msg" hidden></div>
+
+  <section>
+    <label class="lbl" for="q">Dossier</label>
+    <div class="sel" id="selected" hidden></div>
+    <input id="q" type="search" placeholder="Rechercher un dossier (nom, client…)" autocomplete="off">
+    <div id="list" class="list"></div>
+    <div class="row small"><span id="count" class="muted"></span><a href="#" id="reload">Actualiser la liste</a></div>
+  </section>
+
+  <section>
+    <div class="lbl">Éléments à enregistrer</div>
+    <div id="items" class="items"><div class="muted small">Chargement du courriel…</div></div>
+  </section>
+
+  <section>
+    <label class="chk"><input type="checkbox" id="optCat" checked> Classer le courriel dans Outlook (catégorie « Dossier : … »)</label>
+    <label class="chk"><input type="checkbox" id="optDate" checked> Préfixer les fichiers par la date du courriel</label>
+  </section>
+
+  <button id="go" class="btn" disabled>Rattacher</button>
+  <div id="done" class="done" hidden></div>
+</main>
+<script src="taskpane.js"></script>
+</body>
+</html>
